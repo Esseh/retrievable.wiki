@@ -57,7 +57,31 @@ UpdateMemcacheExpire
 The following is an example of creation of an object, retrieval, extension of expiration and subsequent deletion from Memchache.
 
 ```Go
+func Example(w http.ResponseWriter, r *http.Request) {
+	ctx := appengine.NewContext(req)
 
+	// For this example, we assume that A has implemented
+	// at minimum interface: Retrievable. In our example,
+	// A assumes a key value of string.
+	a := A{}
+	a.Value = "Example Information"
+	// Now that A implements Retrievable, we may use the associated functions.
+
+	putErr := retrievable.PlaceInMemcache(ctx, "Example Key", &a, time.Hour)
+	// putErr is a possible memcache error and should be checked.
+
+	b := A{}
+	getErr := retrievable.GetFromMemcache(ctx, "Example Key", &b)
+	// getErr is also a possible memcache error and should as well be checked.
+	// Furthermore, if getErr is nil, memory of "Example Key" using the key function
+	// of A{} should now be in variable b.
+
+	updateErr := retrievable.UpdateMemcacheExpire(ctx, "Example Key", time.Minute)
+	// updateErr is same as before.
+
+	delErr := retrievable.DeleteFromMemcache(ctx, "Example Key")
+	// Same as before, delErr is a possible memcache error thrown upon
+}
 ```
 
 # Both Datastore and Memcache
