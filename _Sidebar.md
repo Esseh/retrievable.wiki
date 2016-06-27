@@ -2,7 +2,7 @@
 
 - [[Home]]
 - [Structure Examples](Structures)
-- [Usage Examples]()
+- [Usage Examples](Usage)
 
 
 ============================
