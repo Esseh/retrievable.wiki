@@ -15,7 +15,7 @@ GetFromDatastore
 DeleteFromDatastore
 ```
 
-The following is an example of creation of an object, retrieval and subsequent deletion from Datastore. Note that in this example, due to Datastore's well knowm _eventual_ consistency issue, that this example would not behave correctly in application.
+The following is an example of creation of an object, retrieval and subsequent deletion from Datastore. Note that in this example, due to Datastore's well known _eventual_ consistency issue, that this example would not behave correctly in application.
 
 ```Go
 func Example(w http.ResponseWriter, r *http.Request) {
@@ -45,6 +45,20 @@ func Example(w http.ResponseWriter, r *http.Request) {
 ```
 
 # Memcache 
+
+Our next container example is Memcache. Noted above was Datastore's eventual consistency problem; this structure's volatile nature is countered by it's strongly constant behavior. As before, the three basic functions exist for this container, and an extra function to update the storage time of a Memcached object. 
+```
+PlaceInMemcache
+GetFromMemcache
+DeleteFromMemcache
+UpdateMemcacheExpire
+```
+
+The following is an example of creation of an object, retrieval, extension of expiration and subsequent deletion from Memchache.
+
+```Go
+
+```
 
 # Both Datastore and Memcache
 
