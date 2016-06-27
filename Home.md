@@ -16,8 +16,8 @@ Then you will be able to use Retrievable at any time with the import:
 
 ### The proud team behind this work consists of:
 * Allen J. Mills
-  * [Github:FelixVicis](github.com/FelixVicis)
-  * [Website](www.allenmills.net)
+  * [Github:FelixVicis](https://github.com/FelixVicis)
+  * [Website](http://www.allenmills.net)
   * [LinkedIn](https://www.linkedin.com/in/allenjmills)
 * Kenneth Willeford
   * [Github:Esseh](https://github.com/Esseh)
