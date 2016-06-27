@@ -8,6 +8,42 @@ All of our functions use the following three prefixes: `Place, Get, Delete` Thes
 
 # Datastore
 
+We will begin our examples in Datastore. This is the most likely single container you will use in your own projects. As stated above, each container has three functions. Datastore's specific ones are:
+```
+PlaceInDatastore
+GetFromDatastore
+DeleteFromDatastore
+```
+
+The following is an example of creation of an object, retrieval and subsequent deletion from Datastore. Note that in this example, due to Datastore's well know _eventual_ consistency issue, that this example would not behave correctly in application.
+
+```Go
+func Example(w http.ResponseWriter, r *http.Request) {
+	ctx := appengine.NewContext(req)
+
+	// For this example, we assume that A has implemented
+	// at minimum interface: Retrievable. In our example,
+	// A assumes a key value of string.
+	a := A{}
+	a.Value = "Example Information"
+
+	// Now that A implements Retrievable, we may use the associated functions.
+	akey, putErr := retrievable.PlaceInDatastore(ctx, "Example Key", &a)
+	// akey is a datastore key indicating the location a has been placed.
+	// putErr is a possible datastore error and should be checked.
+
+	b := A{}
+	getErr := retrievable.GetFromDatastore(ctx, "Example Key", &b)
+	// getErr is also a possible datastore error and should as well be checked.
+	// Furthermore, if getErr is nil, memory of "Example Key" using the key function
+	// of A{} should now be in variable b.
+
+	delErr := retrievable.DeleteFromDatastore(ctx, "Example Key", &b)
+	// Same as before, delErr is a possible datastore error thrown upon
+	// deletion of the item at "Example Key" created by A{}.Key()
+}
+```
+
 # Memcache 
 
 # Both Datastore and Memcache
