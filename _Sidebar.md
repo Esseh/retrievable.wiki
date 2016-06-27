@@ -1,7 +1,7 @@
 ### Retrievable
 
 - [[Home]]
-- [Structure Examples]()
+- [Structure Examples](Structures)
 - [Usage Examples]()
 
 
