@@ -9,12 +9,19 @@ The proud team behind this work consists of:
   * [Github:FelixVicis](github.com/FelixVicis)
   * [Website](www.allenmills.net)
   * [LinkedIn](https://www.linkedin.com/in/allenjmills)
-* Kenneth Willeford 
+* Kenneth Willeford
   * [Github:Esseh](https://github.com/Esseh)
   * [LinkedIn](https://www.linkedin.com/in/kenneth-willeford-589315116)
 * Daniel Hoffmann
+  * [Github:Oralordos](https://github.com/Oralordos)
   * [LinkedIn](https://www.linkedin.com/in/oralordos)
 
 # Dependencies
 
 # Installation
+
+Installation with GoLang is made very simple, just use the command:
+> ~$ go get -u github.com/Esseh/retrievable
+
+Then you will be able to use Retrievable at any time with the import:
+> import "github.com/Esseh/retrievable"
