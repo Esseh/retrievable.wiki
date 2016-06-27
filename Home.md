@@ -12,8 +12,8 @@ The proud team behind this work consists of:
 * Kenneth Willeford 
   * [Github:Esseh](https://github.com/Esseh)
   * [LinkedIn](https://www.linkedin.com/in/kenneth-willeford-589315116)
-* 
-
+* Daniel Hoffmann
+  * [LinkedIn](https://www.linkedin.com/in/oralordos)
 
 # Dependencies
 
