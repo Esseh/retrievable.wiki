@@ -85,3 +85,38 @@ func Example(w http.ResponseWriter, r *http.Request) {
 
 # Both Datastore and Memcache
 
+Finally, we have the combination of both Memcache and Datastore. These functions will attempt to optimize placement and retrieval by preferring memory stored in Memcache if it exists. This allows for fast rewrites to data while still maintaining the issue of consistency. Our functions for this are:
+```
+PlaceEntity
+GetEntity
+DeleteEntity
+```
+
+The following is an example of creation of an object, retrieval and subsequent deletion from Datastore and Memcache.
+
+```Go
+func Example(w http.ResponseWriter, r *http.Request) {
+	ctx := appengine.NewContext(req)
+
+	// For this example, we assume that A has implemented
+	// at minimum interface: Retrievable. In our example,
+	// A assumes a key value of string.
+	a := A{}
+	a.Value = "Example Information"
+	// Now that A implements Retrievable, we may use the associated functions.
+
+	akey, putErr := retrievable.PlaceEntity(ctx, "Example Key", &a)
+	// akey is a datastore key indicating the location a has been placed.
+	// putErr is a possible error and should be checked.
+
+	b := A{}
+	getErr := retrievable.GetEntity(ctx, "Example Key", &b)
+	// getErr is also a possible error and should as well be checked.
+	// Furthermore, if getErr is nil, memory of "Example Key" using the key function
+	// of A{} should now be in variable b.
+
+	delErr := retrievable.DeleteEntity(ctx, b.Key(ctx, "Example Key"))
+	// Same as before, delErr is a possible error thrown upon
+	// deletion of the item at "Example Key" created by A{}.Key()
+}
+```
