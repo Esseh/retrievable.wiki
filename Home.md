@@ -18,6 +18,8 @@ The proud team behind this work consists of:
 
 # Dependencies
 
+For reasons self obvious, this package depends heavily on [Google's Appengine](https://cloud.google.com/appengine/)
+
 # Installation
 
 Installation with GoLang is made very simple, just use the command:
