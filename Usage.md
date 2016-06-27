@@ -73,8 +73,7 @@ func Example(w http.ResponseWriter, r *http.Request) {
 	b := A{}
 	getErr := retrievable.GetFromMemcache(ctx, "Example Key", &b)
 	// getErr is also a possible memcache error and should as well be checked.
-	// Furthermore, if getErr is nil, memory of "Example Key" using the key function
-	// of A{} should now be in variable b.
+	// Furthermore, if getErr is nil, memory of "Example Key" should now be in variable b.
 
 	updateErr := retrievable.UpdateMemcacheExpire(ctx, "Example Key", time.Minute)
 	// updateErr is same as before.
