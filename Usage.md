@@ -15,7 +15,7 @@ GetFromDatastore
 DeleteFromDatastore
 ```
 
-The following is an example of creation of an object, retrieval and subsequent deletion from Datastore. Note that in this example, due to Datastore's well know _eventual_ consistency issue, that this example would not behave correctly in application.
+The following is an example of creation of an object, retrieval and subsequent deletion from Datastore. Note that in this example, due to Datastore's well knowm _eventual_ consistency issue, that this example would not behave correctly in application.
 
 ```Go
 func Example(w http.ResponseWriter, r *http.Request) {
